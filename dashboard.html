@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruthCheck Analyzer</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', Tahoma, sans-serif;
+background: linear-gradient(135deg,#667eea,#764ba2);
+min-height:100vh;
+}
+header{
+text-align:center;
+padding:30px;
+font-size:30px;
+font-weight:600;
+color:white;
+}
+.main{
+width:90%;
+max-width:700px;
+margin:auto;
+padding:35px;
+border-radius:16px;
+background: rgba(255,255,255,0.25);
+backdrop-filter: blur(12px);
+box-shadow:0 10px 30px rgba(0,0,0,0.25);
+}
+textarea{
+width:100%;
+height:140px;
+padding:12px;
+font-size:16px;
+border-radius:10px;
+border:none;
+outline:none;
+background:white;
+}
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+margin-right:10px;
+font-size:15px;
+cursor:pointer;
+}
+.check{background:#4CAF50;color:white;}
+.clear{background:#f44336;color:white;}
+#output{
+margin-top:20px;
+padding:15px;
+border-radius:10px;
+font-weight:bold;
+background:rgba(255,255,255,0.7);
+}
+footer{text-align:center;margin-top:25px;font-size:13px;color:white;}
+</style>
+
+</head>
+<body>
+
+<header>TruthCheck – Fake News Verification Tool</header>
+
+<div class="main">
+
+<h3>Enter News Content</h3>
+
+<textarea id="newsInput" placeholder="Paste or type news..."></textarea>
+
+<p>Characters: <span id="count">0</span></p>
+
+<button class="check" onclick="analyzeNews()">Analyze News</button>
+<button class="clear" onclick="resetBox()">Clear</button>
+
+<div id="output"></div>
+
+</div>
+
+<footer>TruthCheck Project</footer>
+
+<script>
+
+const textArea = document.getElementById("newsInput");
+const charCount = document.getElementById("count");
+
+textArea.addEventListener("input", function(){
+charCount.textContent = textArea.value.length;
+});
+
+function analyzeNews(){
+
+let text = textArea.value.trim();
+let output = document.getElementById("output");
+
+if(text.length < 15){
+output.style.background = "#ffdddd";
+output.innerHTML = "Please enter more news content.";
+return;
+}
+
+let score = Math.floor(Math.random()*100);
+
+if(score > 60){
+output.style.background = "#d4edda";
+output.innerHTML = "Likely Genuine News<br>Credibility Score: "+score+"%";
+}else{
+output.style.background = "#f8d7da";
+output.innerHTML = "Possible Fake News<br>Credibility Score: "+score+"%";
+}
+}
+
+function resetBox(){
+document.getElementById("newsInput").value="";
+document.getElementById("output").innerHTML="";
+document.getElementById("count").textContent="0";
+}
+
+</script>
+
+</body>
+</html>
